@@ -26,16 +26,12 @@ const hardParts = [
     text: "i built an mcp server, so an ai assistant can read my expenses and add new ones. it runs as an edge function, signs in with oauth, and uses the same validation and database rules as the app.",
   },
   {
-    title: "letting an ai change real data",
-    text: "an assistant can misread a receipt, so it has to say which values it guessed. those expenses are saved as drafts and stay out of the totals until i check them. a delete takes two steps, and is refused if anything changed in between.",
+    title: "live prices from two sources",
+    text: "stock prices come from yahoo finance and crypto prices from coinmarketcap. neither can be called from a browser, and one needs a secret key. so an edge function fetches them, and the last known price stays on screen when a source is down.",
   },
   {
-    title: "a backup that really restores",
-    text: "exporting is easy, putting the data back is not. a new database gives every record a new id, so the restore adds the tables in the right order and rebuilds every link between them.",
-  },
-  {
-    title: "testing without touching my own data",
-    text: "the app holds my real finances, so a test must never reach them by accident. unit tests can’t use the network at all, and the database tests refuse to start on a database they don’t recognise.",
+    title: "looking up a flight",
+    text: "i type a flight number and a date, and the app fills in the airline, airports and times. flight data has gaps, so it asks one provider after another until one has the flight.",
   },
 ];
 
