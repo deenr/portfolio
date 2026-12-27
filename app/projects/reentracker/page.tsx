@@ -22,16 +22,20 @@ const screens = [
 
 const hardParts = [
   {
-    title: "multiple currencies",
-    text: "an expense can be in any of 152 currencies. each one keeps the amount i typed and its converted value, at the rate from when i recorded it. totals only add up the converted values, so a past month never changes because today’s rate did.",
+    title: "the mcp server",
+    text: "i built an mcp server, so an ai assistant can read my expenses and add new ones. it runs as an edge function, signs in with oauth, and uses the same validation and database rules as the app.",
   },
   {
-    title: "travel day rules",
-    text: "one country can have two limits at once. spain has the schengen rule of 90 days in any 180, and a separate 183-day test for tax. on a day i cross a border, only the country i arrive in counts it.",
+    title: "letting an ai change real data",
+    text: "an assistant can misread a receipt, so it has to say which values it guessed. those expenses are saved as drafts and stay out of the totals until i check them. a delete takes two steps, and is refused if anything changed in between.",
   },
   {
-    title: "row-level security",
-    text: "the browser talks to the database directly, so hiding things in the interface protects nothing. postgres checks who owns each row on every read and write, and tests cover those rules.",
+    title: "a backup that really restores",
+    text: "exporting is easy, putting the data back is not. a new database gives every record a new id, so the restore adds the tables in the right order and rebuilds every link between them.",
+  },
+  {
+    title: "testing without touching my own data",
+    text: "the app holds my real finances, so a test must never reach them by accident. unit tests can’t use the network at all, and the database tests refuse to start on a database they don’t recognise.",
   },
 ];
 
