@@ -1,14 +1,22 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Opteamal } from "./components/opteamal";
 import { Teamworks } from "./components/teamworks";
-import { Verhaert } from "./components/verhaert";
 import { UHasselt } from "./components/uhasselt";
 import { BrandLink } from "./components/brand-link";
 import { BrandDescriptionLink } from "./components/brand-description-link";
 import { Footer } from "./components/footer";
+import { ProjectRow } from "./components/project-row";
+import { Screenshot } from "./components/screenshot";
+import { jobs } from "./lib/jobs";
+import { projects } from "./lib/projects";
+
+const FEATURED = "reentracker";
+const MAIN_PROJECTS = ["rise2role", "sphience"];
 
 export default function Home() {
+  const featured = projects.find(({ slug }) => slug === FEATURED);
+  const mainProjects = projects.filter(({ slug }) => MAIN_PROJECTS.includes(slug));
+
   return (
     <>
       <main
@@ -38,12 +46,13 @@ export default function Home() {
         <section className="flex flex-col gap-4">
           <div className="text-foreground flex flex-col gap-4 text-base leading-relaxed">
             <p>
-              currently working as a software engineer at{" "}
+              working as a software engineer at{" "}
               <BrandLink 
                 href="https://teamworks.com"
                 icon={<Teamworks className="size-3.5 sm:size-4" />}
                 label="teamworks"
-              />
+              />{" "}
+              since december 2025
             </p>
           </div>
         </section>
@@ -58,20 +67,23 @@ export default function Home() {
           >
             where i&apos;ve worked
           </p>
-          <div className="flex flex-col">
-            <BrandDescriptionLink
-              href="https://opteamalsports.com"
-              icon={<Opteamal className="size-3.5 sm:size-4" />}
-              label="opteamal"
-              iconColor="text-primary"
-              description="frontend developer"
-            />
-            <BrandDescriptionLink
-              href="https://verhaert.digital"
-              icon={<Verhaert className="size-3.5 sm:size-4" />}
-              label="verhaert"
-              description="frontend consultant"
-            />
+          <div className="flex flex-col gap-2">
+            {jobs.map((job) => (
+              <Link
+                key={job.slug}
+                href={`/work/${job.slug}`}
+                className="group flex flex-col py-1"
+              >
+                <span className="flex flex-wrap items-center justify-between gap-x-2">
+                  <BrandLink icon={job.icon} label={job.name} iconColor={job.iconColor} />
+                  <span>{job.period}</span>
+                </span>
+                <span className="text-sm text-[var(--muted-foreground)]">
+                  {job.role}
+                  {job.acquiredBy && ` · acquired by ${job.acquiredBy}`}
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
 
@@ -99,27 +111,44 @@ export default function Home() {
           <p className="text-[var(--muted-foreground)] text-sm font-mono">
             projects
           </p>
-          <div className="flex flex-col">
-            <BrandDescriptionLink
-              href="https://table.deanreymen.be"
-              label="table"
-              description="february 2026"
-            />
-            <BrandDescriptionLink
-              href="https://avatar.deanreymen.be"
-              label="avatar"
-              description="november 2025"
-            />
-            <BrandDescriptionLink
-              href="https://r2r.deanreymen.be/"
-              label="rise2role"
-              description="february 2025"
-            />
-            <BrandDescriptionLink
-              href="https://sphience.deanreymen.be/"
-              label="sphience"
-              description="august 2023"
-            />
+          <div className="flex flex-col gap-6 pt-1">
+            {featured && (
+              <Link
+                href={`/projects/${featured.slug}`}
+                className="group flex flex-col gap-3"
+              >
+                <Screenshot
+                  src={{
+                    light: "/projects/reentracker-dashboard-light.webp",
+                    dark: "/projects/reentracker-dashboard-dark.webp",
+                  }}
+                  alt="reentracker dashboard with demo data"
+                  className="rounded-lg"
+                />
+                <span className="flex flex-col gap-0.5">
+                  <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <span className="group-hover:underline underline-offset-[3px]">
+                      {featured.slug}
+                    </span>
+                    <span className="text-sm text-[var(--muted-foreground)]">
+                      {featured.date}
+                    </span>
+                  </span>
+                  <span className="text-sm text-[var(--muted-foreground)]">
+                    {featured.summary}
+                  </span>
+                </span>
+              </Link>
+            )}
+            {mainProjects.map((project) => (
+              <ProjectRow key={project.slug} project={project} />
+            ))}
+            <Link
+              href="/projects"
+              className="self-start py-1 text-sm text-foreground hover:underline underline-offset-[3px]"
+            >
+              view all projects →
+            </Link>
           </div>
         </section>
 
