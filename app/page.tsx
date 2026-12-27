@@ -46,12 +46,13 @@ export default function Home() {
         <section className="flex flex-col gap-4">
           <div className="text-foreground flex flex-col gap-4 text-base leading-relaxed">
             <p>
-              currently working as a software engineer at{" "}
+              working as a software engineer at{" "}
               <BrandLink 
                 href="https://teamworks.com"
                 icon={<Teamworks className="size-3.5 sm:size-4" />}
                 label="teamworks"
-              />
+              />{" "}
+              since december 2025
             </p>
           </div>
         </section>
