@@ -14,6 +14,7 @@ export type DemoProject = {
   subtitle: string;
   intro: string;
   demoUrl: string;
+  /** The first is shown large, the others in a grid below it. */
   screenshots: { src: string; caption: string }[];
   features: string[];
   stack: StackItem[];
@@ -90,12 +91,16 @@ export const demoProjects: DemoProject[] = [
       "sphience is a website for a platform that helps universities share research equipment. visitors read the news, and admins write it.",
     demoUrl: "https://sphience.deanreymen.be/",
     screenshots: [
+      { src: "/projects/sphience-editor.webp", caption: "editing an article, section by section" },
+      { src: "/projects/sphience-article.webp", caption: "the same article, as visitors see it" },
+      { src: "/projects/sphience-news.webp", caption: "the news page" },
+      { src: "/projects/sphience-admin.webp", caption: "all articles in the admin panel" },
       { src: "/projects/sphience.webp", caption: "the landing page" },
-      { src: "/projects/sphience-admin.webp", caption: "the admin panel, where articles are managed" },
     ],
     features: [
       "read news articles about the platform",
-      "write and edit articles in the admin panel",
+      "build an article from text, images and quotes, and drag them into the right order",
+      "preview an article before saving it",
       "manage users in the admin panel",
     ],
     stack: [

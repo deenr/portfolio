@@ -32,6 +32,7 @@ export default async function DemoProjectPage({ params }: Props) {
   const project = demoProjects.find((entry) => entry.slug === slug);
   if (!project) notFound();
 
+  const [mainScreenshot, ...otherScreenshots] = project.screenshots;
   const date = projects.find((entry) => entry.slug === slug)?.date;
 
   return (
@@ -44,15 +45,19 @@ export default async function DemoProjectPage({ params }: Props) {
         </p>
         <ExternalLink href={project.demoUrl}>open demo</ExternalLink>
       </DetailHeader>
-      {project.screenshots.map(({ src, caption }, index) => (
-        <Figure
-          key={src}
-          src={src}
-          alt={`${slug}: ${caption}`}
-          caption={caption}
-          priority={index === 0}
-        />
-      ))}
+      <Figure
+        src={mainScreenshot.src}
+        alt={`${slug}: ${mainScreenshot.caption}`}
+        caption={mainScreenshot.caption}
+        priority
+      />
+      {otherScreenshots.length > 0 && (
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
+          {otherScreenshots.map(({ src, caption }) => (
+            <Figure key={src} src={src} alt={`${slug}: ${caption}`} caption={caption} />
+          ))}
+        </div>
+      )}
       <DetailSection title="what it does">
         <BulletList items={project.features} />
       </DetailSection>
