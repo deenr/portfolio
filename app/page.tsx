@@ -145,7 +145,7 @@ export default function Home() {
             ))}
             <Link
               href="/projects"
-              className="self-start py-1 text-sm text-primary hover:underline underline-offset-[3px]"
+              className="self-start py-1 text-sm text-link hover:underline underline-offset-[3px]"
             >
               view all projects →
             </Link>

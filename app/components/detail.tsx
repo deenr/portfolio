@@ -101,7 +101,7 @@ export function ExternalLink({ href, children }: { href: string; children: React
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="self-start py-2 text-sm text-primary hover:underline underline-offset-[3px]"
+      className="self-start py-2 text-sm text-link hover:underline underline-offset-[3px]"
     >
       {children} ↗
     </a>
