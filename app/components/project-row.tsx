@@ -28,7 +28,7 @@ export function ProjectRow({ project, showDestination }: ProjectRowProps) {
         </span>
         <span className="text-sm text-[var(--muted-foreground)]">{summary}</span>
         {showDestination && (
-          <span className="text-sm text-link">{externalUrl ? "open app ↗" : "read more →"}</span>
+          <span className="text-sm text-foreground">{externalUrl ? "open app ↗" : "read more →"}</span>
         )}
       </span>
     </Link>

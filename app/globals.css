@@ -8,14 +8,12 @@
   --foreground: #171717;
   --muted-foreground: #737373;
   --primary: #000000;
-  --link: #466499;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
-  --color-link: var(--link);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -30,7 +28,6 @@
     --foreground: #ededed;
     --muted-foreground: #a3a3a3;
     --primary: #C8EF00;
-    --link: #95aac9;
   }
 }
 
@@ -39,7 +36,6 @@
   --foreground: #ededed;
   --muted-foreground: #a3a3a3;
   --primary: #C8EF00;
-  --link: #95aac9;
 }
 
 .light {
@@ -47,7 +43,6 @@
   --foreground: #171717;
   --muted-foreground: #737373;
   --primary: #000000;
-  --link: #466499;
 }
 
 body {
