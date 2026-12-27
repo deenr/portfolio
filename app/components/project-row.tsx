@@ -2,7 +2,13 @@ import Link from "next/link";
 import type { Project } from "../lib/projects";
 import { Screenshot } from "./screenshot";
 
-export function ProjectRow({ project }: { project: Project }) {
+interface ProjectRowProps {
+  project: Project;
+  /** Say whether the row opens a page on this site or the app itself. */
+  showDestination?: boolean;
+}
+
+export function ProjectRow({ project, showDestination }: ProjectRowProps) {
   const { slug, date, summary, thumbnail, externalUrl } = project;
   const external = externalUrl ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
@@ -21,6 +27,9 @@ export function ProjectRow({ project }: { project: Project }) {
           <span className="text-sm text-[var(--muted-foreground)]">{date}</span>
         </span>
         <span className="text-sm text-[var(--muted-foreground)]">{summary}</span>
+        {showDestination && (
+          <span className="text-sm text-primary">{externalUrl ? "open app ↗" : "read more →"}</span>
+        )}
       </span>
     </Link>
   );

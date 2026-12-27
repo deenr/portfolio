@@ -12,9 +12,9 @@ export default function ProjectsPage() {
   return (
     <DetailPage>
       <DetailHeader title="all projects" lines={[]} />
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
         {projects.map((project) => (
-          <ProjectRow key={project.slug} project={project} />
+          <ProjectRow key={project.slug} project={project} showDestination />
         ))}
       </div>
     </DetailPage>
