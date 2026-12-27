@@ -14,8 +14,7 @@ export type DemoProject = {
   subtitle: string;
   intro: string;
   demoUrl: string;
-  screenshot: string;
-  caption: string;
+  screenshots: { src: string; caption: string }[];
   features: string[];
   stack: StackItem[];
 };
@@ -69,8 +68,9 @@ export const demoProjects: DemoProject[] = [
     intro:
       "rise2role keeps a job search in one place. every application is a card on a board, from interested to interview.",
     demoUrl: "https://r2r.deanreymen.be/",
-    screenshot: "/projects/rise2role.webp",
-    caption: "the board, with one column per stage",
+    screenshots: [
+      { src: "/projects/rise2role.webp", caption: "the board: moving an application to the next stage" },
+    ],
     features: [
       "add applications with the company, location, work type and skills",
       "drag applications from one stage to the next",
@@ -89,8 +89,10 @@ export const demoProjects: DemoProject[] = [
     intro:
       "sphience is a website for a platform that helps universities share research equipment. visitors read the news, and admins write it.",
     demoUrl: "https://sphience.deanreymen.be/",
-    screenshot: "/projects/sphience.webp",
-    caption: "the landing page",
+    screenshots: [
+      { src: "/projects/sphience.webp", caption: "the landing page" },
+      { src: "/projects/sphience-admin.webp", caption: "the admin panel, where articles are managed" },
+    ],
     features: [
       "read news articles about the platform",
       "write and edit articles in the admin panel",

@@ -44,12 +44,15 @@ export default async function DemoProjectPage({ params }: Props) {
         </p>
         <ExternalLink href={project.demoUrl}>open demo</ExternalLink>
       </DetailHeader>
-      <Figure
-        src={project.screenshot}
-        alt={`${slug}: ${project.caption}`}
-        caption={project.caption}
-        priority
-      />
+      {project.screenshots.map(({ src, caption }, index) => (
+        <Figure
+          key={src}
+          src={src}
+          alt={`${slug}: ${caption}`}
+          caption={caption}
+          priority={index === 0}
+        />
+      ))}
       <DetailSection title="what it does">
         <BulletList items={project.features} />
       </DetailSection>
