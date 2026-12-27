@@ -50,9 +50,12 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 app/
 ├── albums/[slug]/    # Dynamic album pages
 ├── components/       # Reusable components
-├── lib/              # Utilities and data
+├── lib/              # Utilities and data (jobs, projects, photos)
+├── projects/         # All projects, and a page per project
+├── work/[slug]/      # A page per job
 └── page.tsx          # Homepage
 public/
+├── projects/         # Project screenshots
 └── [album-name]/     # Photo albums
 ```
 

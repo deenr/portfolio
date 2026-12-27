@@ -4,6 +4,12 @@ export function Footer() {
       <div className="flex flex-row gap-4">
         <a
           className="hover:text-foreground hover:underline underline-offset-[3px] transition-colors duration-150"
+          href="mailto:reymen@outlook.be"
+        >
+          email
+        </a>
+        <a
+          className="hover:text-foreground hover:underline underline-offset-[3px] transition-colors duration-150"
           target="_blank"
           rel="noopener noreferrer"
           href="https://www.linkedin.com/in/dean-reymen"
